@@ -20,4 +20,7 @@ COPY --from=builder /app/public ./public
 
 EXPOSE 3000
 
+# run as a normal user, not root
+RUN chown -R node:node /app
+USER node
 CMD ["node", "server.js"]
